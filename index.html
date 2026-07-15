@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 Password Strength Evaluator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>🔒 Strength evaluator</h1>
+    <div class="subhead">real‑time feedback · regex checks · entropy · brute‑force time</div>
+
+    <div class="input-group">
+      <input type="password" id="passwordInput" placeholder="Type your password..." autocomplete="off" />
+      <button class="toggle-vis" id="toggleVisibility" aria-label="Toggle password visibility">👁️</button>
+    </div>
+
+    <div class="strength-meter">
+      <div class="meter-bar">
+        <div class="meter-fill" id="meterFill" style="width:0%;"></div>
+      </div>
+      <div class="strength-label">
+        <span class="strength-text" id="strengthText">empty</span>
+        <span id="entropyDisplay" class="entropy-box">⚡ <span id="entropyValue">0</span> bits</span>
+      </div>
+    </div>
+
+    <!-- Brute-force time display -->
+    <div class="time-container">
+      <div class="time-box">
+        <span class="time-icon">⏱️</span>
+        <span class="time-label">Brute-force estimate:</span>
+        <span class="time-value" id="bruteForceTime">—</span>
+      </div>
+      <div class="time-sub" id="timeSubtext">(assuming 1 billion guesses/second)</div>
+    </div>
+
+    <!-- Checks (regex based) -->
+    <div class="checks-grid" id="checksContainer">
+      <div class="check-item" data-check="length"><span class="icon">🔲</span><span class="check-label">≥ 8 characters</span></div>
+      <div class="check-item" data-check="lower"><span class="icon">🔲</span><span class="check-label">lowercase (a–z)</span></div>
+      <div class="check-item" data-check="upper"><span class="icon">🔲</span><span class="check-label">uppercase (A–Z)</span></div>
+      <div class="check-item" data-check="digit"><span class="icon">🔲</span><span class="check-label">digit (0–9)</span></div>
+      <div class="check-item" data-check="special"><span class="icon">🔲</span><span class="check-label">special (!@#$...)</span></div>
+      <div class="check-item" data-check="common"><span class="icon">🔲</span><span class="check-label">not common / sequential</span></div>
+    </div>
+
+    <div class="feedback-message" id="feedbackMessage">
+      <span class="light">💡</span> <span id="feedbackText">Start typing to evaluate your password.</span>
+    </div>
+    <div class="footnote">Entropy calculated from character set &amp; length · real‑time</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
